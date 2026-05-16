@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Claim Food – Kibangare FDMS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav class="nav">
+  <button class="nav-brand" onclick="location.href='Index.html'">
+    <div class="nav-logo">🌿</div>
+    <span class="nav-title">Kibangare FDMS</span>
+  </button>
+  <div class="nav-links">
+    <button class="nav-link" onclick="location.href='Index.html'">Home</button>
+    <a class="btn-nav-cta" href="login.html">Admin login</a>
+  </div>
+</nav>
+
+<section class="hero" style="padding-bottom: 3rem;">
+  <div class="hero-badge">📦 Claim available food</div>
+  <h1>Claim <em>food from our inventory</em> 🤲</h1>
+  <p>Browse what's available and submit a claim. Our team will review and confirm your collection within 24 hours.</p>
+</section>
+
+<div class="section" style="max-width: 680px; margin: 0 auto;">
+
+  <!-- Success message (hidden until submit) -->
+  <div id="successMsg" class="hidden" style="
+    background: var(--green-100);
+    border: 1px solid var(--green-400);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    text-align: center;
+    margin-bottom: 2rem;
+  ">
+    <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">✅</div>
+    <h3 style="color: var(--green); margin-bottom: 0.5rem;">Claim submitted!</h3>
+    <p style="color: var(--text-muted);">We've received your claim. Our coordinator will contact you within 24 hours to arrange collection.</p>
+    <button class="btn-primary" style="margin-top: 1rem;" onclick="location.href='Index.html'">Back to home</button>
+  </div>
+
+  <!-- Live inventory grid -->
+  <div id="inventorySection">
+    <h3 style="margin-bottom: 1rem;">Currently available items</h3>
+    <div id="inventoryList" style="
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 1.75rem;
+    ">
+      <p id="loadingItems" style="color: var(--text-muted); grid-column: 1/-1;">Loading available items…</p>
+    </div>
+  </div>
+
+  <!-- Claim form -->
+  <form id="claimForm">
+
+    <div class="form-group">
+      <label class="form-label">Your full name *</label>
+      <input class="form-input" type="text" id="claimName" placeholder="e.g. Jane Wanjiku" required>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Phone number *</label>
+      <input class="form-input" type="tel" id="claimPhone" placeholder="e.g. 0712 345 678" required>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Location / area *</label>
+      <input class="form-input" type="text" id="claimLocation" placeholder="e.g. Kibangare, Mathare North" required>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Item you wish to claim *</label>
+      <select class="form-input" id="claimItem" required>
+        <option value="">— Select an item —</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Quantity needed in kg *</label>
+      <input class="form-input" type="number" id="claimQty" min="1" placeholder="e.g. 2kg" required>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Preferred collection date *</label>
+      <input class="form-input" type="date" id="claimDate" required>
+    </div>
+
+    <p id="formError" class="error-msg hidden">Please fill in all required fields.</p>
+    <p id="submitError" class="error-msg hidden">Something went wrong. Please try again.</p>
+
+    <button type="button" class="btn-primary full-width" id="submitBtn" onclick="submitClaim()">
+      Submit claim →
+    </button>
+
+  </form>
+
+</div>
+
+<footer class="footer" style="margin-top: 4rem;">
+  <div class="footer-bottom">
+    <span>© 2026 Kibangare Charity. All rights reserved.</span>
+    <span>Nairobi, Kenya</span>
+  </div>
+</footer>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+<script src="firebase-config.js"></script>
+
+<script>
+  var categoryEmoji = {
+    grains: '🌾', produce: '🥦', dairy: '🥛',
+    protein: '🥩', beverages: '🧃', other: '📦'
+  };
+
+  // Set minimum selectable date to today
+  document.getElementById('claimDate').min = new Date().toISOString().split('T')[0];
+
+  //Load live inventory 
+  firebase.database().ref('inventory').once('value')
+    .then(function(snapshot) {
+      var val      = snapshot.val();
+      var listEl   = document.getElementById('inventoryList');
+      var selectEl = document.getElementById('claimItem');
+
+      document.getElementById('loadingItems').remove();
+
+      if (!val) {
+        listEl.innerHTML = '<p style="color:var(--text-muted);grid-column:1/-1;">No items currently available.</p>';
+        return;
+      }
+
+      var items = Object.keys(val)
+        .map(function(k) { return Object.assign({ _id: k }, val[k]); })
+        .filter(function(item) { return (item.qty || 0) > 0; });
+
+      if (items.length === 0) {
+        listEl.innerHTML = '<p style="color:var(--text-muted);grid-column:1/-1;">No items currently in stock.</p>';
+        return;
+      }
+
+      items.forEach(function(item) {
+        var cat   = (item.category || 'other').toLowerCase();
+        var emoji = categoryEmoji[cat] || '📦';
+        var low   = item.qty <= 15;
+
+        // Clickable card 
+        var card = document.createElement('div');
+        card.style.cssText = [
+          'background:var(--color-background-secondary,#f9f9f9)',
+          'border:1px solid var(--color-border-tertiary,#e0e0e0)',
+          'border-radius:10px',
+          'padding:0.85rem',
+          'cursor:pointer',
+          'transition:box-shadow .15s, border-color .15s'
+        ].join(';');
+
+        card.innerHTML =
+          '<div style="font-size:1.6rem;margin-bottom:4px">' + emoji + '</div>' +
+          '<div style="font-weight:500;font-size:14px;margin-bottom:2px">' + esc(item.name) + '</div>' +
+          '<div style="font-size:12px;color:var(--text-muted,#888)">' +
+            item.qty + ' ' + esc(item.unit || '') +
+          '</div>' +
+          '<div style="font-size:11px;font-weight:500;margin-top:4px;color:' +
+            (low ? '#e65100' : '#2e7d32') + '">' +
+            (low ? 'Low stock' : 'Available') +
+          '</div>';
+
+        card.addEventListener('mouseenter', function() {
+          this.style.boxShadow    = '0 2px 8px rgba(0,0,0,.1)';
+          this.style.borderColor  = 'var(--green,#4caf50)';
+        });
+        card.addEventListener('mouseleave', function() {
+          this.style.boxShadow    = '';
+          this.style.borderColor  = 'var(--color-border-tertiary,#e0e0e0)';
+        });
+        card.addEventListener('click', function() {
+          document.getElementById('claimItem').value = item.name;
+        });
+
+        listEl.appendChild(card);
+
+        // Mirror item into the dropdown
+        var opt = document.createElement('option');
+        opt.value       = item.name;
+        opt.textContent = emoji + ' ' + item.name + ' (' + item.qty + ' ' + (item.unit || '') + ')';
+        selectEl.appendChild(opt);
+      });
+    })
+    .catch(function(err) {
+      console.error('Error loading inventory:', err);
+      document.getElementById('loadingItems').textContent = 'Could not load items — please refresh.';
+    });
+
+  // Submit claim 
+  function submitClaim() {
+    var name     = document.getElementById('claimName').value.trim();
+    var phone    = document.getElementById('claimPhone').value.trim();
+    var location = document.getElementById('claimLocation').value.trim();
+    var item     = document.getElementById('claimItem').value.trim();
+    var qty      = parseInt(document.getElementById('claimQty').value, 10);
+    var date     = document.getElementById('claimDate').value;
+
+    document.getElementById('formError').classList.add('hidden');
+    document.getElementById('submitError').classList.add('hidden');
+
+    if (!name || !phone || !location || !item || !qty || !date) {
+      document.getElementById('formError').classList.remove('hidden');
+      return;
+    }
+
+    var btn = document.getElementById('submitBtn');
+    btn.textContent = 'Submitting…';
+    btn.disabled    = true;
+
+    // Use firebase
+    firebase.database().ref('claims').push().set({
+      name:      name,
+      phone:     phone,
+      location:  location,
+      item:      item,
+      qty:       qty,
+      date:      date,
+      status:    'Pending',
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString()
+    })
+    .then(function() {
+      document.getElementById('claimForm').classList.add('hidden');
+      document.getElementById('inventorySection').classList.add('hidden');
+      document.getElementById('successMsg').classList.remove('hidden');
+    })
+    .catch(function(err) {
+      console.error('Firebase write error:', err);
+      btn.textContent = 'Submit claim →';
+      btn.disabled    = false;
+      document.getElementById('submitError').classList.remove('hidden');
+    });
+  }
+
+  function esc(str) {
+    return String(str)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Panel – Kibangare Charity</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body class="admin-body">
+
+  <!-- ADMIN DASHBOARD -->
+  <div id="adminDashboard" style="display:none;">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">🌾 Kibangare</div>
+      <nav class="sidebar-nav">
+        <a href="#" class="sidebar-link active" data-tab="dashboard">📊 Dashboard</a>
+        <a href="#" class="sidebar-link" data-tab="inventory">🥫 Inventory</a>
+        <a href="#" class="sidebar-link" data-tab="requests">📋 Requests</a>
+        <a href="#" class="sidebar-link" data-tab="donors">🤝 Donors</a>
+        <a href="#" class="sidebar-link" data-tab="claims">📦 Claims</a>
+      </nav>
+      <button class="btn-logout" id="logoutBtn">🚪 Logout</button>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="admin-main">
+
+      <!-- HEADER -->
+      <header class="admin-header">
+        <h1 id="pageTitle">Dashboard</h1>
+        <span class="admin-greeting">Welcome, <span id="adminName">Admin</span> 👋</span>
+      </header>
+
+      <!-- DASHBOARD TAB -->
+      <div id="tab-dashboard" class="tab-content active">
+        <div class="dash-cards">
+          <div class="dash-card green">
+            <div class="dash-icon">🥫</div>
+            <div>
+              <h3 id="d-inventory">0</h3>
+              <p>Items in Stock</p>
+            </div>
+          </div>
+          <div class="dash-card orange">
+            <div class="dash-icon">📋</div>
+            <div>
+              <h3 id="d-requests">0</h3>
+              <p>Pending Requests</p>
+            </div>
+          </div>
+          <div class="dash-card blue">
+            <div class="dash-icon">🤝</div>
+            <div>
+              <h3 id="d-donors">0</h3>
+              <p>Total Donors</p>
+            </div>
+          </div>
+          <div class="dash-card red">
+            <div class="dash-icon">⚠️</div>
+            <div>
+              <h3 id="d-low">0</h3>
+              <p>Low Stock Items</p>
+            </div>
+          </div>
+          <div class="dash-card purple">
+            <div class="dash-icon">📦</div>
+            <div>
+              <h3 id="d-claims">0</h3>
+              <p>Pending Claims</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="recent-section">
+          <h3>Recent Requests</h3>
+          <table class="data-table" id="recentTable">
+            <thead>
+              <tr><th>Name</th><th>Location</th><th>Status</th></tr>
+            </thead>
+            <tbody id="recentBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- INVENTORY TAB -->
+      <div id="tab-inventory" class="tab-content">
+        <div class="tab-toolbar">
+          <input type="text" id="invSearch" placeholder="Search inventory..." oninput="filterInventory()" />
+          <button class="btn-primary" onclick="showAddItemModal()">+ Add Item</button>
+        </div>
+        <table class="data-table">
+          <thead>
+            <tr><th>Item Name</th><th>Category</th><th>Quantity</th><th>Unit</th><th>Status</th><th>Actions</th></tr>
+          </thead>
+          <tbody id="inventoryBody"></tbody>
+        </table>
+      </div>
+
+      <!-- REQUESTS TAB -->
+      <div id="tab-requests" class="tab-content">
+        <div class="tab-toolbar">
+          <input type="text" id="reqSearch" placeholder="Search requests..." oninput="filterRequests()" />
+        </div>
+        <table class="data-table">
+          <thead>
+            <tr><th>Name</th><th>Phone</th><th>Location</th><th>Family Size</th><th>Request</th><th>Status</th><th>Actions</th></tr>
+          </thead>
+          <tbody id="requestsBody"></tbody>
+        </table>
+      </div>
+
+      <!-- DONORS TAB -->
+      <div id="tab-donors" class="tab-content">
+        <div class="tab-toolbar">
+          <button class="btn-primary" onclick="showAddDonorModal()">+ Add Donor</button>
+        </div>
+        <table class="data-table">
+          <thead>
+            <tr><th>Name</th><th>Phone</th><th>Items Donated</th><th>Date</th><th>Actions</th></tr>
+          </thead>
+          <tbody id="donorsBody"></tbody>
+        </table>
+      </div>
+
+      <!-- CLAIMS TAB -->
+      <div id="tab-claims" class="tab-content">
+        <div class="tab-toolbar">
+          <input type="text" id="claimSearch" placeholder="Search claims..." oninput="filterClaims()" />
+        </div>
+        <table class="data-table">
+          <thead>
+            <tr><th>Name</th><th>Phone</th><th>Item Requested</th><th>Qty</th><th>Date</th><th>Status</th><th>Actions</th></tr>
+          </thead>
+          <tbody id="claimsBody"></tbody>
+        </table>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- MODAL: Add/Edit Item -->
+  <div id="itemModal" class="modal hidden">
+    <div class="modal-box">
+      <h3 id="modalTitle">Add Food Item</h3>
+      <form id="itemForm">
+        <div class="form-group">
+          <label>Item Name</label>
+          <input type="text" id="itemName" placeholder="e.g. Maize Flour" required />
+        </div>
+        <div class="form-group">
+          <label>Category</label>
+          <select id="itemCategory">
+            <option>Cereals & Grains</option>
+            <option>Legumes</option>
+            <option>Vegetables</option>
+            <option>Cooking Oil</option>
+            <option>Dairy</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Quantity</label>
+          <input type="number" id="itemQty" min="0" placeholder="e.g. 50" required />
+        </div>
+        <div class="form-group">
+          <label>Unit</label>
+          <select id="itemUnit">
+            <option>kg</option>
+            <option>litres</option>
+            <option>packets</option>
+            <option>bags</option>
+            <option>cans</option>
+          </select>
+        </div>
+        <div class="modal-buttons">
+          <button type="submit" class="btn-primary">Save Item</button>
+          <button type="button" class="btn-cancel" onclick="closeModal('itemModal')">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Add Donor -->
+  <div id="donorModal" class="modal hidden">
+    <div class="modal-box">
+      <h3>Add Donor</h3>
+      <form id="donorForm">
+        <div class="form-group">
+          <label>Donor Name</label>
+          <input type="text" id="donorName" placeholder="e.g. John Kamau" required />
+        </div>
+        <div class="form-group">
+          <label>Phone</label>
+          <input type="tel" id="donorPhone" placeholder="e.g. 0712345678" required />
+        </div>
+        <div class="form-group">
+          <label>Items Donated</label>
+          <input type="text" id="donorItems" placeholder="e.g. 10kg Maize, 5L Oil" required />
+        </div>
+        <div class="modal-buttons">
+          <button type="submit" class="btn-primary">Save Donor</button>
+          <button type="button" class="btn-cancel" onclick="closeModal('donorModal')">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

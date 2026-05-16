@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Login – Kibangare Charity</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet"/>
+  
+   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <style>
+    body.login-page {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--green) 0%, #1b5e20 100%);
+    }
+    
+    .login-container {
+      width: 100%;
+      max-width: 100%;
+      padding: 20px;
+    }
+    
+    .login-overlay {
+      position: static;
+      background: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: auto;
+    }
+  </style>
+</head>
+<body class="login-page">
+
+  <!-- LOGIN SCREEN -->
+  <div class="login-container">
+    <div class="login-box">
+      <div class="login-logo">🌾</div>
+      <h2>Admin Login</h2>
+      <p>Kibangare Charity – Food Management</p>
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="adminEmail">Email</label>
+          <input type="email" id="adminEmail" placeholder="admin@kibangare.com" required />
+        </div>
+        <div class="form-group">
+          <label for="adminPass">Password</label>
+          <input type="password" id="adminPass" placeholder="••••••••" required />
+        </div>
+        <p id="loginError" class="error-msg hidden"></p>
+        <button type="submit" class="btn-primary full-width" id="loginBtn">Login</button>
+      </form>
+      <a href="Index.html" class="back-link">← Back to Public Site</a>
+    </div>
+  </div>
+
+  <script src="login.js"></script>
+
+</body>
+</html>

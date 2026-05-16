@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Donate Food – Kibangare FDMS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav class="nav">
+  <button class="nav-brand" onclick="location.href='Index.html'">
+    <div class="nav-logo">🌿</div>
+    <span class="nav-title">Kibangare FDMS</span>
+  </button>
+  <div class="nav-links">
+    <button class="nav-link" onclick="location.href='Index.html'">Home</button>
+    <a class="btn-nav-cta" href="login.html">Admin login</a>
+  </div>
+</nav>
+
+<section class="hero" style="padding-bottom: 3rem;">
+  <div class="hero-badge">🤝 Join our donor network</div>
+  <h1>Donate <em>surplus food</em> 🌾</h1>
+  <p>Fill in the form below and our team will get in touch within 24 hours to arrange collection or drop-off.</p>
+</section>
+
+<div class="section" style="max-width: 640px; margin: 0 auto;">
+
+  <div id="successMsg" class="hidden" style="
+    background: var(--green-100);
+    border: 1px solid var(--green-400);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    text-align: center;
+    margin-bottom: 2rem;
+  ">
+    <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">✅</div>
+    <h3 style="color: var(--green); margin-bottom: 0.5rem;">Thank you for your donation!</h3>
+    <p style="color: var(--text-muted);">We've received your details.  
+        <br>When one gives, two gets happy! </br>
+      </p>
+    <button class="btn-primary" style="margin-top: 1rem;" onclick="location.href='Index.html'">Back to home</button>
+  </div>
+
+  <form id="donorForm">
+
+    <div class="form-group">
+      <label class="form-label">Your name *</label>
+      <input class="form-input" type="text" id="donorName" placeholder="e.g. Mary Wanjiku" required>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Phone number *</label>
+      <input class="form-input" type="tel" id="donorPhone" placeholder="e.g. 0712 345 678" required>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Organisation (optional)</label>
+      <input class="form-input" type="text" id="donorOrg" placeholder="e.g. Nairobi Supermarket, St. Joseph's Church">
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Items to donate *</label>
+      <input class="form-input" type="text" id="donorItems" placeholder="e.g. 20kg Maize Flour, 5L Cooking Oil" required>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Pickup or drop-off? *</label>
+      <select class="form-input" id="donorMethod">
+        <option value="">-- Select --</option>
+        <option value="Pickup">I need pickup from my location</option>
+        <option value="Drop-off">I will drop off at your centre</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Location / address (fill if pickup is needed)</label>
+      <input class="form-input" type="text" id="donorLocation" placeholder="e.g. Westlands, Nairobi" required>
+    </div>
+
+    <p id="formError" class="error-msg hidden">Please fill in all required fields.</p>
+
+    <button type="submit" class="btn-primary full-width" id="submitBtn">Submit donation →</button>
+
+  </form>
+
+</div>
+
+<footer class="footer" style="margin-top: 4rem;">
+  <div class="footer-bottom">
+    <span>© 2026 Kibangare Charity. All rights reserved.</span>
+    <span>Nairobi, Kenya</span>
+  </div>
+</footer>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script>
+  document.getElementById('donorForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    var name     = document.getElementById('donorName').value.trim();
+    var phone    = document.getElementById('donorPhone').value.trim();
+    var org      = document.getElementById('donorOrg').value.trim();
+    var items    = document.getElementById('donorItems').value.trim();
+    var method   = document.getElementById('donorMethod').value;
+    var location = document.getElementById('donorLocation').value.trim();
+
+    if (!name || !phone || !items || !method || !location) {
+      document.getElementById('formError').classList.remove('hidden');
+      return;
+    }
+
+    document.getElementById('formError').classList.add('hidden');
+    var btn = document.getElementById('submitBtn');
+    btn.textContent = 'Submitting…';
+    btn.disabled = true;
+
+    firebase.database().ref('donors').push().set({
+      name:     name,
+      phone:    phone,
+      org:      org || '—',
+      items:    items,
+      method:   method,
+      location: location,
+      date:     new Date().toISOString()
+    })
+    .then(function() {
+      document.getElementById('donorForm').classList.add('hidden');
+      document.getElementById('successMsg').classList.remove('hidden');
+    })
+    .catch(function(err) {
+      console.error(err);
+      btn.textContent = 'Submit donation →';
+      btn.disabled = false;
+      alert('Something went wrong. Please try again.');
+    });
+  });
+</script>
+</body>
+</html>

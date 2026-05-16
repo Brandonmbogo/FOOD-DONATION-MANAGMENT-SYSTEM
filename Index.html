@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kibangare FDMS — Fighting food waste in Nairobi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav class="nav">
+  <button class="nav-brand" onclick="location.href='Index.html'">
+    <div class="nav-logo">🌿</div>
+    <span class="nav-title">Kibangare FDMS</span>
+  </button>
+  <div class="nav-links">
+    <button class="nav-link active" onclick="scrollToId('home-anchor')">Home</button>
+    <button class="nav-link" onclick="scrollToId('how-it-works')">How it works</button>
+    <button class="nav-link" onclick="scrollToId('available-donations')">Browse donations</button>
+    <a class="nav-link" href="claims.html">Claim food</a>
+    <a class="btn-nav-cta" href="login.html">Admin login</a>
+  </div>
+</nav>
+
+<!-- HERO SECTION -->
+<div id="home-anchor">
+  <section class="hero">
+    <div class="hero-badge">🌱 Fighting food waste in Nairobi since 2026</div>
+    <h1>Turning <em>surplus food</em> 🌾into community nourishment</h1>
+    <p>Kibangare connects food donors with shelters, orphanages, and families in need — making sure no meal goes to waste across Nairobi.</p>
+    <div class="hero-actions">
+      <a class="btn-primary" href="donor.html">Donate food today →</a>
+      <a class="btn-outline" href="charity.html">Request food for your charity</a>
+    </div>
+  </section>
+</div>
+
+<!-- HOW IT WORKS -->
+<div id="how-it-works" class="section section-gray">
+  <p class="section-eyebrow">Process</p>
+  <h2 class="section-title">How it works</h2>
+  <p class="section-sub">Four simple steps from surplus to smiles</p>
+  <div class="steps-grid">
+    <div class="step-card">
+      <div class="step-num">1</div>
+      <div class="step-icon">🏪</div>
+      <h3>Register as donor</h3>
+      <p>Restaurants, supermarkets, households, and events sign up to join the platform.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">2</div>
+      <div class="step-icon">📋</div>
+      <h3>List surplus food</h3>
+      <p>Log available food with quantity, type, expiry time, and pickup location.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">3</div>
+      <div class="step-icon">🤝</div>
+      <h3>Charity requests</h3>
+      <p>Verified shelters and community organizations browse available donations.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">4</div>
+      <div class="step-icon">🚚</div>
+      <h3>Pickup & distribute</h3>
+      <p>Food is collected and distributed to beneficiaries. Impact is tracked and reported.</p>
+    </div>
+  </div>
+</div>
+
+<!-- AVAILABLE DONATIONS -->
+<div id="available-donations">
+  <div class="section">
+    <p class="section-eyebrow">Live listings</p>
+    <h2 class="section-title">Available <em>donations</em></h2>
+    <div class="donations-grid" id="donations-list"></div>
+  </div>
+</div>
+
+<!-- WHO WE SERVE -->
+<div class="section section-dark">
+  <h2 class="section-title section-title-light">Built for <em>Our Community</em></h2>
+  <p class="section-sub section-sub-light">Serving donors, charities, and beneficiaries across the city</p>
+  <div class="card-grid-3">
+    <div class="community-card">
+      <div class="community-card-icon">🏪</div>
+      <h3>Food Donors</h3>
+      <p>Restaurants, supermarkets, hotels, caterers, and households with surplus food they want to put to good use instead of wasting.</p>
+      <a href="donor.html">Register as a donor →</a>
+    </div>
+    <div class="community-card">
+      <div class="community-card-icon">🤝</div>
+      <h3>Partner Charities</h3>
+      <p>Shelters, orphanages, youth groups, and community organisations that receive food donations and distribute them to beneficiaries.</p>
+      <a href="charity.html">Register your charity →</a>
+    </div>
+    <div class="community-card">
+      <div class="community-card-icon">👥</div>
+      <h3>Beneficiaries</h3>
+      <p>Families, individuals, and households across Kibera, Mathare, Mukuru, Korogocho and other Nairobi communities receiving daily meals.</p>
+      <a href="claims.html">Claim food from inventory →</a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand-name">Kibangare FDMS</div>
+      <p class="footer-tagline">Connecting surplus food with the people who need it most, across every ward in Nairobi.</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Kibangare Charity. All rights reserved.</span>
+    <span>Nairobi, Kenya</span>
+  </div>
+</footer>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script>
+let donations = [];
+
+async function loadDonationsFromFirebase() {
+  try {
+    const snapshot = await db.collection("inventory").get();
+    donations = snapshot.docs.map(doc => {
+      const data = doc.data();
+      return {
+        id: doc.id,
+        title: data.name || 'Unknown item',
+        category: data.category || 'packaged',
+        qty: `${data.qty || 0} ${data.unit || 'units'}`,
+        donor: 'Food Donor',
+        location: 'Nairobi',
+        expires: 'Today',
+        status: 'Available',
+        icon: getEmojiForCategory(data.category),
+        bg: getBgColorForCategory(data.category)
+      };
+    });
+    renderDonations();
+  } catch (error) {
+    console.error('Error loading donations:', error);
+    donations = [];
+    renderDonations();
+  }
+}
+
+function getEmojiForCategory(category) {
+  const emojiMap = {
+    'Cereals & Grains': '🌾',
+    'Legumes': '🫘',
+    'Vegetables': '🥕',
+    'Cooking Oil': '🫒',
+    'Dairy': '🥛',
+    'Other': '📦'
+  };
+  return emojiMap[category] || '🍽️';
+}
+
+function getBgColorForCategory(category) {
+  const colorMap = {
+    'Cereals & Grains': '#E2F8EE',
+    'Legumes': '#FEF3C7',
+    'Vegetables': '#DBEAFE',
+    'Cooking Oil': '#FEE2E2',
+    'Dairy': '#F3E8FF',
+    'Other': '#F3F4F6'
+  };
+  return colorMap[category] || '#F3F4F6';
+}
+
+function renderDonations(filter = 'all') {
+  const list = document.getElementById('donations-list');
+  const items = filter === 'all' ? donations : donations.filter(d => d.category === filter);
+
+  if (items.length === 0) {
+    list.innerHTML = '<p class="no-donations">No donations available at this time.</p>';
+    return;
+  }
+
+  list.innerHTML = items.map(d => `
+    <div class="donation-card">
+      <div class="donation-icon">${d.icon}</div>
+      <div class="donation-info">
+        <div class="donation-title">${d.title}</div>
+        <div class="donation-meta">
+          <span>🏪 ${d.donor}</span>
+          <span>📦 ${d.qty}</span>
+          <span>📍 ${d.location}</span>
+          <span>⏰ Expires ${d.expires}</span>
+        </div>
+      </div>
+      <span class="badge badge-${d.status.toLowerCase()}">${d.status}</span>
+    </div>
+  `).join('');
+}
+
+function scrollToId(id) {
+  document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  loadDonationsFromFirebase();
+});
+</script>
+</body>
+</html>
