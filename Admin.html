@@ -21,6 +21,7 @@
         <a href="#" class="sidebar-link" data-tab="requests">📋 Requests</a>
         <a href="#" class="sidebar-link" data-tab="donors">🤝 Donors</a>
         <a href="#" class="sidebar-link" data-tab="claims">📦 Claims</a>
+        <a href="#" class="sidebar-link" data-tab="analysis">📈 Analysis</a>
       </nav>
       <button class="btn-logout" id="logoutBtn">🚪 Logout</button>
     </aside>
@@ -73,7 +74,6 @@
             </div>
           </div>
         </div>
-
         <div class="recent-section">
           <h3>Recent Requests</h3>
           <table class="data-table" id="recentTable">
@@ -83,6 +83,81 @@
             <tbody id="recentBody"></tbody>
           </table>
         </div>
+      </div>
+
+      <!-- ANALYSIS TAB -->
+      <div id="tab-analysis" class="tab-content">
+
+        <!-- Section intro -->
+        <div class="analysis-intro">
+          <p>A live snapshot of inventory distribution and request activity across the food management system.</p>
+        </div>
+
+        <!-- Quick stat pills -->
+        <div class="analysis-stats">
+          <div class="astat-pill green">
+            <span class="astat-icon">🥫</span>
+            <div>
+              <span class="astat-value" id="a-totalItems">—</span>
+              <span class="astat-label">Total Items</span>
+            </div>
+          </div>
+          <div class="astat-pill blue">
+            <span class="astat-icon">📋</span>
+            <div>
+              <span class="astat-value" id="a-totalRequests">—</span>
+              <span class="astat-label">Total Requests</span>
+            </div>
+          </div>
+          <div class="astat-pill amber">
+            <span class="astat-icon">⏳</span>
+            <div>
+              <span class="astat-value" id="a-pendingReq">—</span>
+              <span class="astat-label">Pending</span>
+            </div>
+          </div>
+          <div class="astat-pill teal">
+            <span class="astat-icon">✅</span>
+            <div>
+              <span class="astat-value" id="a-approvedReq">—</span>
+              <span class="astat-label">Approved</span>
+            </div>
+          </div>
+          <div class="astat-pill red">
+            <span class="astat-icon">⚠️</span>
+            <div>
+              <span class="astat-value" id="a-lowStock">—</span>
+              <span class="astat-label">Low Stock</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Charts -->
+        <div class="charts-grid">
+          <div class="chart-card">
+            <div class="chart-card-header">
+              <div>
+                <h3>Inventory by Category</h3>
+                <p class="chart-subtitle">Quantity breakdown across food categories</p>
+              </div>
+              <span class="chart-badge green">Live</span>
+            </div>
+            <div id="inventoryChart" style="height:360px;"></div>
+          </div>
+
+          <div class="chart-card">
+            <div class="chart-card-header">
+              <div>
+                <h3>Request Status</h3>
+                <p class="chart-subtitle">Overview of all food requests by status</p>
+              </div>
+              <span class="chart-badge blue">Live</span>
+            </div>
+            <div id="requestChart" style="height:360px;"></div>
+          </div>
+        </div>
+
+        <p class="analysis-footer">Data refreshes each time you open this tab.</p>
       </div>
 
       <!-- INVENTORY TAB -->
@@ -198,8 +273,36 @@
         </div>
         <div class="form-group">
           <label>Items Donated</label>
-          <input type="text" id="donorItems" placeholder="e.g. 10kg Maize, 5L Oil" required />
+          <input type="text" id="donorItems" placeholder="e.g. Maize Flour, Cooking Oil" required />
         </div>
+        <div class="form-group">
+          <label>Category</label>
+          <select id="donorCategory">
+            <option>Cereals &amp; Grains</option>
+            <option>Legumes</option>
+            <option>Vegetables</option>
+            <option>Cooking Oil</option>
+            <option>Dairy</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Quantity Donated</label>
+          <input type="number" id="donorQty" min="1" placeholder="e.g. 20" required />
+        </div>
+        <div class="form-group">
+          <label>Unit</label>
+          <select id="donorUnit">
+            <option>kg</option>
+            <option>litres</option>
+            <option>packets</option>
+            <option>bags</option>
+            <option>cans</option>
+          </select>
+        </div>
+        <p style="font-size:0.8rem;color:#2e7d32;background:#e8f5e9;padding:8px 12px;border-radius:6px;margin-bottom:8px;">
+          ✅ Donated items will be automatically added to inventory.
+        </p>
         <div class="modal-buttons">
           <button type="submit" class="btn-primary">Save Donor</button>
           <button type="button" class="btn-cancel" onclick="closeModal('donorModal')">Cancel</button>
@@ -211,6 +314,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+  <script src="https://www.gstatic.com/charts/loader.js"></script>
   <script src="firebase-config.js"></script>
   <script src="admin.js"></script>
 </body>

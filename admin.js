@@ -1,3 +1,43 @@
+// ---- SMS NOTIFICATIONS ----
+var AT_USERNAME = "sandbox";                  
+var AT_API_KEY  = "atsk_85724cc260b6b60c4c9623890abe8b00f10c19b1aeb2ff7d8982890a9a390a97a21b9b2a"; 
+
+function normalisePhone(phone) {
+  var p = String(phone || "").replace(/\s+/g, "");
+  if (p.startsWith("07") || p.startsWith("01")) return "+254" + p.slice(1);
+  if (p.startsWith("254"))                       return "+" + p;
+  if (p.startsWith("+254"))                      return p;
+  return p;
+}
+
+function sendSMS(phone, message) {
+  var to = normalisePhone(phone);
+  if (!to) return;
+
+  var params = new URLSearchParams();
+  params.append("username", AT_USERNAME);
+  params.append("to",       to);
+  params.append("message",  message);
+
+  var proxyUrl = "https://corsproxy.io/?url=https%3A%2F%2Fapi.sandbox.africastalking.com%2Fversion1%2Fmessaging";
+
+  fetch(proxyUrl, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/x-www-form-urlencoded",
+      "apiKey": "atsk_85724cc260b6b60c4c9623890abe8b00f10c19b1aeb2ff7d8982890a9a390a97a21b9b2a"
+    },
+    body: params.toString()
+  })
+  .then(function(res) { return res.text(); })
+  .then(function(data) {
+    console.log("📱 SMS sent to", to, "->", data);
+  })
+  .catch(function(err) {
+    console.warn("📱 SMS failed:", err);
+  });
+}
+
 // ---- AUTH ----
 firebase.auth().onAuthStateChanged(function(user) {
   if (user) {
@@ -25,7 +65,8 @@ var tabTitles = {
   inventory: "Food Inventory",
   requests:  "Food Requests",
   donors:    "Donors",
-  claims:    "Claims"
+  claims:    "Claims",
+  analysis:  "Analysis"
 };
 
 document.querySelectorAll(".sidebar-link").forEach(function(link) {
@@ -54,6 +95,7 @@ document.querySelectorAll(".sidebar-link").forEach(function(link) {
     if (tab === "requests")   renderRequestsTable();
     if (tab === "donors")     renderDonorsTable();
     if (tab === "claims")     renderClaimsTable();
+    if (tab === "analysis")   loadAnalysis();
   });
 });
 
@@ -66,7 +108,7 @@ function esc(str) {
     .replace(/"/g, '&quot;');
 }
 
-// ---- HELPER: Convert Firebase snapshot to array ----
+// ---- Convert Firebase snapshot to array ----
 function snapshotToArray(snapshot) {
   var data = snapshot.val();
   if (!data) return [];
@@ -305,12 +347,31 @@ function filterRequests() {
 }
 
 function updateRequestStatus(requestId, status) {
-  firebase.database().ref("requests/" + requestId).update({
-    status: status,
-    updatedAt: new Date().toISOString()
-  }).then(function() {
-    renderRequestsTable();
-    loadDashboard();
+  // SMS notification data is fetched 
+  firebase.database().ref("requests/" + requestId).once("value").then(function(snapshot) {
+    var data = snapshot.val();
+    if (!data) return;
+
+    return firebase.database().ref("requests/" + requestId).update({
+      status:    status,
+      updatedAt: new Date().toISOString()
+    }).then(function() {
+      renderRequestsTable();
+      loadDashboard();
+
+      // Send SMS if the person has a phone number
+      if (data.phone) {
+        var msg;
+        if (status === "Approved") {
+          msg = "Hello " + data.name + ", your food request for \"" + data.food + "\" has been APPROVED by Kibangare FDMS. Our coordinator will contact you shortly to arrange collection.";
+        } else if (status === "Rejected") {
+          msg = "Hello " + data.name + ", unfortunately your food request for \"" + data.food + "\" could not be fulfilled at this time. Please contact Kibangare FDMS for more info.";
+        } else if (status === "Completed") {
+          msg = "Hello " + data.name + ", your food request has been marked COMPLETED. Thank you for trusting Kibangare FDMS. We hope this helps your family.";
+        }
+        if (msg) sendSMS(data.phone, msg);
+      }
+    });
   }).catch(function(error) {
     console.error("Error updating request:", error);
   });
@@ -454,13 +515,181 @@ function filterClaims() {
 }
 
 function updateClaimStatus(claimId, status) {
-  firebase.database().ref("claims/" + claimId).update({
-    status: status,
-    updatedAt: new Date().toISOString()
-  }).then(function() {
-    renderClaimsTable();
-    loadDashboard();
+  // Fetch the claim first so we have name, phone, and item for the SMS
+  firebase.database().ref("claims/" + claimId).once("value").then(function(snapshot) {
+    var data = snapshot.val();
+    if (!data) return;
+
+    return firebase.database().ref("claims/" + claimId).update({
+      status:    status,
+      updatedAt: new Date().toISOString()
+    }).then(function() {
+      renderClaimsTable();
+      loadDashboard();
+
+      // Deduct from inventory when item is marked as Collected
+      if (status === "Collected" && data.item && data.qty) {
+        var deductQty = parseInt(data.qty) || 0;
+        if (deductQty > 0) {
+          firebase.database().ref("inventory")
+            .orderByChild("name")
+            .equalTo(data.item)
+            .once("value")
+            .then(function(invSnap) {
+              if (!invSnap.exists()) {
+                console.warn("Inventory deduction: no item found matching name '", data.item, "'");
+                return;
+              }
+              invSnap.forEach(function(child) {
+                var currentQty = parseInt(child.val().qty) || 0;
+                var newQty = Math.max(0, currentQty - deductQty);
+                firebase.database().ref("inventory/" + child.key).update({ qty: newQty })
+                  .then(function() {
+                    console.log("Inventory updated: '", data.item, "' qty", currentQty, "→", newQty);
+                    renderInventoryTable();
+                  });
+              });
+            })
+            .catch(function(err) {
+              console.error("Inventory deduction error:", err);
+            });
+        }
+      }
+
+      // Send SMS if the person has a phone number
+      if (data.phone) {
+        var msg;
+        if (status === "Approved") {
+          msg = "Hello " + data.name + ", your claim for \"" + data.item + "\" has been APPROVED by Kibangare FDMS. Please come to our centre on your preferred collection date. Bring this SMS as confirmation.";
+        } else if (status === "Collected") {
+          msg = "Hello " + data.name + ", we have recorded that you collected your \"" + data.item + "\". Thank you for visiting Kibangare FDMS. Stay well!";
+        } else if (status === "Rejected") {
+          msg = "Hello " + data.name + ", unfortunately your claim for \"" + data.item + "\" could not be fulfilled right now. Please contact Kibangare FDMS for more information.";
+        }
+        if (msg) sendSMS(data.phone, msg);
+      }
+    });
   }).catch(function(error) {
     console.error("Error updating claim:", error);
   });
+}
+// ---- ANALYSIS TAB ----
+google.charts.load("current", { packages: ["corechart", "bar"] });
+
+function loadAnalysis() {
+  var fdb = firebase.database();
+
+  Promise.all([
+    fdb.ref("inventory").once("value"),
+    fdb.ref("requests").once("value")
+  ]).then(function(snapshots) {
+    var inventory = snapshotToArray(snapshots[0]);
+    var requests  = snapshotToArray(snapshots[1]);
+
+    // ---- Stat pills ----
+    var totalItems    = inventory.length;
+    var totalRequests = requests.length;
+    var pending       = requests.filter(function(r) { return r.data.status === "Pending"; }).length;
+    var approved      = requests.filter(function(r) { return r.data.status === "Approved"; }).length;
+    var lowStock      = inventory.filter(function(i) { return i.data.qty > 0 && i.data.qty <= 15; }).length;
+
+    document.getElementById("a-totalItems").textContent    = totalItems;
+    document.getElementById("a-totalRequests").textContent = totalRequests;
+    document.getElementById("a-pendingReq").textContent    = pending;
+    document.getElementById("a-approvedReq").textContent   = approved;
+    document.getElementById("a-lowStock").textContent      = lowStock;
+
+    // ---- Draw charts once the Google Charts library is ready ----
+    google.charts.setOnLoadCallback(function() {
+      drawInventoryChart(inventory);
+      drawRequestChart(requests);
+    });
+  }).catch(function(err) {
+    console.error("Analysis load error:", err);
+  });
+}
+
+function drawInventoryChart(inventory) {
+  // Aggregate quantity by category
+  var categoryTotals = {};
+  inventory.forEach(function(item) {
+    var cat = item.data.category || "Other";
+    var qty = Number(item.data.qty) || 0;
+    categoryTotals[cat] = (categoryTotals[cat] || 0) + qty;
+  });
+
+  var dataArray = [["Category", "Total Quantity", { role: "style" }]];
+  var colours = ["#2e7d32","#1565c0","#f57f17","#6a1b9a","#00838f","#c62828"];
+  var i = 0;
+  for (var cat in categoryTotals) {
+    dataArray.push([cat, categoryTotals[cat], colours[i % colours.length]]);
+    i++;
+  }
+
+  if (dataArray.length === 1) {
+    document.getElementById("inventoryChart").innerHTML =
+      '<p style="text-align:center;color:#888;padding-top:140px;">No inventory data yet.</p>';
+    return;
+  }
+
+  var data = google.visualization.arrayToDataTable(dataArray);
+
+  var options = {
+    title: "",
+    legend: { position: "none" },
+    bar: { groupWidth: "60%" },
+    hAxis: { title: "Category", textStyle: { fontSize: 12 } },
+    vAxis: { title: "Quantity", minValue: 0 },
+    backgroundColor: "transparent",
+    chartArea: { left: 60, top: 20, width: "85%", height: "75%" }
+  };
+
+  var chart = new google.visualization.ColumnChart(
+    document.getElementById("inventoryChart")
+  );
+  chart.draw(data, options);
+}
+
+function drawRequestChart(requests) {
+  var counts = { Pending: 0, Approved: 0, Rejected: 0, Completed: 0 };
+  requests.forEach(function(r) {
+    var s = r.data.status || "Pending";
+    if (counts[s] !== undefined) counts[s]++;
+    else counts[s] = 1;
+  });
+
+  var dataArray = [["Status", "Count", { role: "style" }]];
+  var colourMap = {
+    Pending:   "#f57f17",
+    Approved:  "#2e7d32",
+    Rejected:  "#c62828",
+    Completed: "#1565c0"
+  };
+  for (var status in counts) {
+    if (counts[status] > 0) {
+      dataArray.push([status, counts[status], colourMap[status] || "#888"]);
+    }
+  }
+
+  if (dataArray.length === 1) {
+    document.getElementById("requestChart").innerHTML =
+      '<p style="text-align:center;color:#888;padding-top:140px;">No request data yet.</p>';
+    return;
+  }
+
+  var data = google.visualization.arrayToDataTable(dataArray);
+
+  var options = {
+    title: "",
+    legend: { position: "none" },
+    pieHole: 0.4,
+    colors: dataArray.slice(1).map(function(r) { return r[2]; }),
+    backgroundColor: "transparent",
+    chartArea: { left: 20, top: 20, width: "90%", height: "80%" }
+  };
+
+  var chart = new google.visualization.PieChart(
+    document.getElementById("requestChart")
+  );
+  chart.draw(data, options);
 }

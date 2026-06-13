@@ -133,6 +133,9 @@
     .then(function() {
       document.getElementById('donorForm').classList.add('hidden');
       document.getElementById('successMsg').classList.remove('hidden');
+
+      // Send confirmation SMS to donor
+      sendDonorSMS(phone, name, items);
     })
     .catch(function(err) {
       console.error(err);
@@ -141,6 +144,48 @@
       alert('Something went wrong. Please try again.');
     });
   });
+
+  // ---- SMS confirmation (Africa's Talking Sandbox) ----
+  var AT_USERNAME = "sandbox";
+  var AT_API_KEY  = "atsk_85724cc260b6b60c4c9623890abe8b00f10c19b1aeb2ff7d8982890a9a390a97a21b9b2a"; // replace with your sandbox API key
+
+  function normalisePhone(phone) {
+    var p = String(phone || "").replace(/\s+/g, "");
+    if (p.startsWith("07") || p.startsWith("01")) return "+254" + p.slice(1);
+    if (p.startsWith("254"))  return "+" + p;
+    if (p.startsWith("+254")) return p;
+    return p;
+  }
+
+  function sendDonorSMS(phone, name, items) {
+    if (!phone) return;
+
+    var to  = normalisePhone(phone);
+    var msg = "Dear " + name + ", thank you for your generous donation of \"" + items + "\" to Kibangare FDMS. Our team will be in touch within 24 hours to arrange pickup or confirm drop-off. When one gives, two get happy!";
+
+    var params = new URLSearchParams();
+    params.append("username", AT_USERNAME);
+    params.append("to",       to);
+    params.append("message",  msg);
+
+    var proxyUrl = "https://corsproxy.io/?url=https%3A%2F%2Fapi.sandbox.africastalking.com%2Fversion1%2Fmessaging";
+
+    fetch(proxyUrl, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/x-www-form-urlencoded",
+        "apiKey": "atsk_85724cc260b6b60c4c9623890abe8b00f10c19b1aeb2ff7d8982890a9a390a97a21b9b2a"
+      },
+      body: params.toString()
+    })
+    .then(function(res) { return res.text(); })
+    .then(function(data) {
+      console.log("📱 Donor SMS sent ->", data);
+    })
+    .catch(function(err) {
+      console.warn("📱 SMS failed:", err);
+    });
+  }
 </script>
 </body>
 </html>

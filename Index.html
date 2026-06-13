@@ -126,30 +126,31 @@
 <script>
 let donations = [];
 
-async function loadDonationsFromFirebase() {
-  try {
-    const snapshot = await db.collection("inventory").get();
-    donations = snapshot.docs.map(doc => {
-      const data = doc.data();
-      return {
-        id: doc.id,
+function loadDonationsFromFirebase() {
+  firebase.database().ref('inventory').once('value').then(function(snapshot) {
+    donations = [];
+    snapshot.forEach(function(child) {
+      var data = child.val();
+      if ((data.qty || 0) <= 0) return; // skip out-of-stock items
+      donations.push({
+        id: child.key,
         title: data.name || 'Unknown item',
-        category: data.category || 'packaged',
-        qty: `${data.qty || 0} ${data.unit || 'units'}`,
+        category: data.category || 'Other',
+        qty: (data.qty || 0) + ' ' + (data.unit || 'units'),
         donor: 'Food Donor',
         location: 'Nairobi',
         expires: 'Today',
         status: 'Available',
         icon: getEmojiForCategory(data.category),
         bg: getBgColorForCategory(data.category)
-      };
+      });
     });
     renderDonations();
-  } catch (error) {
+  }).catch(function(error) {
     console.error('Error loading donations:', error);
     donations = [];
     renderDonations();
-  }
+  });
 }
 
 function getEmojiForCategory(category) {

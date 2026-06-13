@@ -996,3 +996,179 @@ body {
     order: 1;
   }
 }
+/* ---- ANALYSIS TAB CHARTS ---- */
+.charts-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-top: 16px;
+}
+
+.chart-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px 24px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.chart-card h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #374151;
+  margin: 0 0 12px 0;
+}
+
+@media (max-width: 768px) {
+  .charts-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==============================
+   ANALYSIS TAB
+   ============================== */
+
+.analysis-intro {
+  background: linear-gradient(135deg, var(--green-pale) 0%, #e3f2fd 100%);
+  border-left: 4px solid var(--green);
+  border-radius: 10px;
+  padding: 14px 20px;
+  margin-bottom: 24px;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+}
+
+/* ---- Stat Pills ---- */
+.analysis-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+.astat-pill {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--white);
+  border-radius: 12px;
+  padding: 14px 20px;
+  box-shadow: var(--shadow);
+  flex: 1 1 140px;
+  border-top: 3px solid;
+  transition: transform .15s;
+}
+
+.astat-pill:hover {
+  transform: translateY(-2px);
+}
+
+.astat-pill.green  { border-top-color: var(--green); }
+.astat-pill.blue   { border-top-color: #2196f3; }
+.astat-pill.amber  { border-top-color: #f59e0b; }
+.astat-pill.teal   { border-top-color: #10b981; }
+.astat-pill.red    { border-top-color: #ef4444; }
+
+.astat-icon {
+  font-size: 1.7rem;
+  line-height: 1;
+}
+
+.astat-pill > div {
+  display: flex;
+  flex-direction: column;
+}
+
+.astat-value {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  line-height: 1;
+}
+
+.astat-label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 3px;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+
+/* ---- Chart Cards ---- */
+.charts-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 20px;
+}
+
+.chart-card {
+  background: var(--white);
+  border-radius: 14px;
+  padding: 22px 24px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--gray-200);
+}
+
+.chart-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 16px;
+}
+
+.chart-card h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin: 0 0 4px;
+  font-family: 'Playfair Display', serif;
+}
+
+.chart-subtitle {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.chart-badge {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 99px;
+}
+
+.chart-badge.green {
+  background: var(--green-100);
+  color: var(--green-900);
+}
+
+.chart-badge.blue {
+  background: #e3f2fd;
+  color: #1565c0;
+}
+
+/* ---- Footer note ---- */
+.analysis-footer {
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--gray-400);
+  padding-top: 4px;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 900px) {
+  .charts-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .analysis-stats {
+    gap: 10px;
+  }
+
+  .astat-pill {
+    flex: 1 1 120px;
+  }
+}

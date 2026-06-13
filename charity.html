@@ -122,6 +122,7 @@
     .then(function() {
       document.getElementById('requestForm').classList.add('hidden');
       document.getElementById('successMsg').classList.remove('hidden');
+      sendRequestSMS(phone, name, food);
     })
     .catch(function(err) {
       console.error(err);
@@ -130,6 +131,44 @@
       alert('Something went wrong. Please try again.');
     });
   });
+
+  // ---- SMS notification (Africa's Talking Sandbox) ----
+  var AT_USERNAME = "sandbox";
+  var AT_API_KEY  = "atsk_85724cc260b6b60c4c9623890abe8b00f10c19b1aeb2ff7d8982890a9a390a97a21b9b2a";
+
+  function normalisePhone(phone) {
+    var p = String(phone || "").replace(/\s+/g, "");
+    if (p.startsWith("07") || p.startsWith("01")) return "+254" + p.slice(1);
+    if (p.startsWith("254"))  return "+" + p;
+    if (p.startsWith("+254")) return p;
+    return p;
+  }
+
+  function sendRequestSMS(phone, name, food) {
+    if (!phone) return;
+
+    var to  = normalisePhone(phone);
+    var msg = "Hello " + name + ", your food request for \"" + food + "\" has been received by Kibangare FDMS. Our coordinator will review it and contact you within 24 hours. Reference: REQ-" + Date.now().toString().slice(-5);
+
+    var params = new URLSearchParams();
+    params.append("username", AT_USERNAME);
+    params.append("to",       to);
+    params.append("message",  msg);
+
+    var proxyUrl = "https://corsproxy.io/?url=https%3A%2F%2Fapi.sandbox.africastalking.com%2Fversion1%2Fmessaging";
+
+    fetch(proxyUrl, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/x-www-form-urlencoded",
+        "apiKey": "atsk_85724cc260b6b60c4c9623890abe8b00f10c19b1aeb2ff7d8982890a9a390a97a21b9b2a"
+      },
+      body: params.toString()
+    })
+    .then(function(res) { return res.text(); })
+    .then(function(data) { console.log("📱 Request SMS sent ->", data); })
+    .catch(function(err) { console.warn("📱 SMS failed:", err); });
+  }
 </script>
 </body>
 </html>
