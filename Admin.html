@@ -88,11 +88,6 @@
       <!-- ANALYSIS TAB -->
       <div id="tab-analysis" class="tab-content">
 
-        <!-- Section intro -->
-        <div class="analysis-intro">
-          <p>A live snapshot of inventory distribution and request activity across the food management system.</p>
-        </div>
-
         <!-- Quick stat pills -->
         <div class="analysis-stats">
           <div class="astat-pill green">
@@ -140,7 +135,6 @@
                 <h3>Inventory by Category</h3>
                 <p class="chart-subtitle">Quantity breakdown across food categories</p>
               </div>
-              <span class="chart-badge green">Live</span>
             </div>
             <div id="inventoryChart" style="height:360px;"></div>
           </div>
@@ -151,13 +145,10 @@
                 <h3>Request Status</h3>
                 <p class="chart-subtitle">Overview of all food requests by status</p>
               </div>
-              <span class="chart-badge blue">Live</span>
             </div>
             <div id="requestChart" style="height:360px;"></div>
           </div>
         </div>
-
-        <p class="analysis-footer">Data refreshes each time you open this tab.</p>
       </div>
 
       <!-- INVENTORY TAB -->
@@ -300,9 +291,6 @@
             <option>cans</option>
           </select>
         </div>
-        <p style="font-size:0.8rem;color:#2e7d32;background:#e8f5e9;padding:8px 12px;border-radius:6px;margin-bottom:8px;">
-          ✅ Donated items will be automatically added to inventory.
-        </p>
         <div class="modal-buttons">
           <button type="submit" class="btn-primary">Save Donor</button>
           <button type="button" class="btn-cancel" onclick="closeModal('donorModal')">Cancel</button>

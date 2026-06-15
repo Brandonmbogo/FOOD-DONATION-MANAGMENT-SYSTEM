@@ -78,7 +78,7 @@
 
     <div class="form-group">
       <label class="form-label">Location / address (fill if pickup is needed)</label>
-      <input class="form-input" type="text" id="donorLocation" placeholder="e.g. Westlands, Nairobi" required>
+      <input class="form-input" type="text" id="donorLocation" placeholder="e.g. Westlands, Nairobi">
     </div>
 
     <p id="formError" class="error-msg hidden">Please fill in all required fields.</p>
@@ -111,7 +111,7 @@
     var method   = document.getElementById('donorMethod').value;
     var location = document.getElementById('donorLocation').value.trim();
 
-    if (!name || !phone || !items || !method || !location) {
+   if (!name || !phone || !items || !method) {
       document.getElementById('formError').classList.remove('hidden');
       return;
     }
