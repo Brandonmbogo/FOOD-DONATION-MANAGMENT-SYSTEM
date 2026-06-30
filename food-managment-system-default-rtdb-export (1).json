@@ -1,0 +1,619 @@
+{
+  "claims": {
+    "-OsScuJTlxDQA8S9EfB3": {
+      "createdAt": "2026-05-12T19:22:04.152Z",
+      "date": "2026-05-13",
+      "item": "Maize Flour",
+      "location": "karen",
+      "name": "brandon mbogo",
+      "notes": "",
+      "phone": "0712345678",
+      "qty": 1,
+      "status": "Collected",
+      "updatedAt": "2026-05-14T15:59:30.705Z"
+    },
+    "-OsbGM6UiP1wh94o8JiU": {
+      "createdAt": "2026-05-14T16:15:22.940Z",
+      "date": "2026-05-15",
+      "item": "Maize Flour",
+      "location": "Karen",
+      "name": "Paul kamau",
+      "phone": "0712345678",
+      "qty": 20,
+      "status": "Collected",
+      "updatedAt": "2026-05-14T16:15:56.083Z"
+    },
+    "-OsnEVyC30Rziz2GLKBS": {
+      "createdAt": "2026-05-17T00:02:46.047Z",
+      "date": "2026-05-18",
+      "item": "Beans (Rosecoco)",
+      "location": "Kibangare, North",
+      "name": "Sammy Murage",
+      "phone": "0723658690",
+      "qty": 6,
+      "status": "Pending",
+      "updatedAt": "2026-05-17T00:02:46.047Z"
+    },
+    "-Ou9lpMKHTTw7ddB7Wak": {
+      "createdAt": "2026-06-02T23:59:39.950Z",
+      "date": "2026-06-04",
+      "item": "Sugar",
+      "location": "Kibangare, North",
+      "name": "Rose Wanjohi",
+      "phone": "+254745226870",
+      "qty": 6,
+      "status": "Pending",
+      "updatedAt": "2026-06-02T23:59:39.950Z"
+    },
+    "-OuABOgee5VoTeW-ud47": {
+      "createdAt": "2026-06-03T01:55:44.291Z",
+      "date": "2026-06-04",
+      "item": "Tomato Paste",
+      "location": "Kibangare, North",
+      "name": "Mary Jane",
+      "phone": "+254712345678",
+      "qty": 6,
+      "status": "Collected",
+      "updatedAt": "2026-06-15T16:03:38.042Z"
+    },
+    "-OuACjTYwMp8a5KlBi-k": {
+      "createdAt": "2026-06-03T02:01:35.733Z",
+      "date": "2026-06-04",
+      "item": "Sugar",
+      "location": "Kibangare, North",
+      "name": "Peter Parker",
+      "phone": "+254712345678",
+      "qty": 6,
+      "status": "Approved",
+      "updatedAt": "2026-06-03T02:04:40.537Z"
+    },
+    "-OuIwmjPBDtjxYIU4nQh": {
+      "createdAt": "2026-06-04T18:44:07.219Z",
+      "date": "2026-06-08",
+      "item": "Maize Flour",
+      "location": "Kibangare, North",
+      "name": "Tyler",
+      "phone": "+254745226870",
+      "qty": 20,
+      "status": "Approved",
+      "updatedAt": "2026-06-04T18:45:07.454Z"
+    },
+    "-OvAlJ_MIaYRi_Fr6Wm1": {
+      "createdAt": "2026-06-15T14:52:44.901Z",
+      "date": "2026-06-17",
+      "item": "Sorghum",
+      "location": "karen",
+      "name": "Israel Waleo",
+      "phone": "0712345678",
+      "qty": 6,
+      "status": "Collected",
+      "updatedAt": "2026-06-15T14:53:29.352Z"
+    },
+    "-OvJrJ88__mhCg-OVI3U": {
+      "createdAt": "2026-06-17T09:15:30.488Z",
+      "date": "2026-06-19",
+      "item": "Ugali Flour",
+      "location": "Kibangare, North",
+      "name": "Gloria Kilonzo",
+      "phone": "+254722334455",
+      "qty": 10,
+      "status": "Pending",
+      "updatedAt": "2026-06-17T09:15:30.488Z"
+    }
+  },
+  "donors": {
+    "-OsSc8D1JkMuSQbe7TKZ": {
+      "date": "2026-05-12T19:18:43.328Z",
+      "items": "10k rice",
+      "location": "Nairobi",
+      "method": "Drop-off",
+      "name": "Brandon",
+      "org": "Naivas- Karen",
+      "phone": "0712345678"
+    },
+    "-OsbDOByVdJfY1u7kSa6": {
+      "date": "2026-05-14T16:02:25.214Z",
+      "items": "20kg, Maize flour",
+      "location": "Nairobi",
+      "method": "Drop-off",
+      "name": "John Kamau",
+      "org": "Individual",
+      "phone": "0712345678"
+    },
+    "-OsnCv59BoViiVFDVZzS": {
+      "date": "2026-05-16T23:55:48.491Z",
+      "items": "20kg, beans",
+      "location": "Nairobi",
+      "method": "Drop-off",
+      "name": "Mary Muthoni",
+      "org": "Java house, Karen",
+      "phone": "0722222222"
+    },
+    "-OsnDQyughLfktifDCTy": {
+      "date": "2026-05-16T23:58:03.194Z",
+      "items": "20kg, beans",
+      "location": "Kajiado",
+      "method": "Drop-off",
+      "name": "Mbugua Mbogo",
+      "org": "ST.Barnabas Catholic church",
+      "phone": "0733221144"
+    },
+    "-Ou9l99s7tLfOBOhee_V": {
+      "date": "2026-06-02T23:56:43.064Z",
+      "items": "20kg, beans",
+      "location": "Kajiado",
+      "method": "Drop-off",
+      "name": "John Mclyn",
+      "org": "ST.Barnabas Catholic church",
+      "phone": "+254 745 226870"
+    },
+    "-OuwE_3JLdXiuU0yy_Eh": {
+      "date": "2026-06-12T14:31:01.141Z",
+      "items": "5kg Rice",
+      "location": "Kajiado",
+      "method": "Drop-off",
+      "name": "Mary Njoki",
+      "org": "Individual",
+      "phone": "+254745226870"
+    },
+    "-OuwEucJyRQ1VgvMtYNH": {
+      "date": "2026-06-12T14:32:29.460Z",
+      "items": "20kg Maize",
+      "location": "Kajiado",
+      "method": "Drop-off",
+      "name": "Brandon Mwendwa",
+      "org": "Individual",
+      "phone": "+254 787 654321"
+    },
+    "-OvAtYjsHIhEtn7VRNuz": {
+      "date": "2026-06-15T15:28:44.024Z",
+      "items": "20kg, Maize flour",
+      "location": "",
+      "method": "Drop-off",
+      "name": "mary",
+      "org": "Naivas- Karen",
+      "phone": "+254745226870"
+    },
+    "-OvJqYzelmkamZwstaoe": {
+      "date": "2026-06-17T09:12:13.547Z",
+      "items": "20Kg maize",
+      "location": "",
+      "method": "Drop-off",
+      "name": "Chris Wambua",
+      "org": "Individual",
+      "phone": "+254722334455"
+    },
+    "donor002": {
+      "date": "2026-01-15T00:00:00.000Z",
+      "items": "5L Cooking Oil, 10kg Rice",
+      "name": "John Kamau",
+      "phone": "0712000002"
+    },
+    "donor003": {
+      "date": "2026-01-22T00:00:00.000Z",
+      "items": "50kg Maize Flour, 30kg Sugar, 20kg Beans",
+      "name": "Nairobi Rotary Club",
+      "phone": "0700111222"
+    },
+    "donor004": {
+      "date": "2026-02-03T00:00:00.000Z",
+      "items": "15kg Rice, 10L Cooking Oil",
+      "name": "Fatuma Abdullahi",
+      "phone": "0722334455"
+    },
+    "donor005": {
+      "date": "2026-02-11T00:00:00.000Z",
+      "items": "25kg Ugali Flour, 5kg Salt",
+      "name": "James Otieno",
+      "phone": "0733556677"
+    },
+    "donor006": {
+      "date": "2026-02-20T00:00:00.000Z",
+      "items": "40 cans Tomatoes, 20 tins Tomato Paste, 10kg Lentils",
+      "name": "Priya Sharma (Westlands Grocery)",
+      "phone": "0711223344"
+    },
+    "donor007": {
+      "date": "2026-03-05T00:00:00.000Z",
+      "items": "30kg Maize Flour, 20kg Beans, 10kg Chickpeas",
+      "name": "St. Joseph's Catholic Church",
+      "phone": "0700998877"
+    },
+    "donor008": {
+      "date": "2026-03-14T00:00:00.000Z",
+      "items": "48L UHT Milk, 8kg Rolled Oats",
+      "name": "David Muthoni",
+      "phone": "0799112233"
+    },
+    "donor009": {
+      "date": "2026-03-28T00:00:00.000Z",
+      "items": "60kg Maize Flour, 40kg Beans, 20L Cooking Oil, 20kg Sugar",
+      "name": "Kenya Red Cross — Nairobi Branch",
+      "phone": "0800720000"
+    },
+    "donor010": {
+      "date": "2026-04-02T00:00:00.000Z",
+      "items": "10kg Dried Omena, 5kg Green Grams",
+      "name": "Wambui Njoroge",
+      "phone": "0712987654"
+    },
+    "donor011": {
+      "date": "2026-04-08T00:00:00.000Z",
+      "items": "25kg Fortified Porridge Mix, 10kg Powdered Milk",
+      "name": "Equity Bank Foundation",
+      "phone": "0763000000"
+    },
+    "donor012": {
+      "date": "2026-04-18T00:00:00.000Z",
+      "items": "15kg Sorghum, 5kg Chickpeas, 5L Palm Oil",
+      "name": "Emmanuel Odhiambo",
+      "phone": "0724556789"
+    }
+  },
+  "inventory": {
+    "-OvArBj2CWlNcg1j9ir4": {
+      "category": "Other",
+      "createdAt": "2026-06-15T15:18:25.428Z",
+      "name": "Coconut powder",
+      "qty": 25,
+      "unit": "kg",
+      "updatedAt": "2026-06-15T15:18:25.428Z"
+    },
+    "item001": {
+      "category": "Cereals & Grains",
+      "createdAt": "2026-01-05T08:00:00.000Z",
+      "name": "Maize Flour",
+      "qty": 150,
+      "unit": "kg",
+      "updatedAt": "2026-04-25T17:19:07.071Z"
+    },
+    "item002": {
+      "category": "Cereals & Grains",
+      "createdAt": "2026-01-05T08:00:00.000Z",
+      "name": "Ugali Flour",
+      "qty": 80,
+      "unit": "kg",
+      "updatedAt": "2026-04-18T09:15:00.000Z"
+    },
+    "item003": {
+      "category": "Cereals & Grains",
+      "createdAt": "2026-01-05T08:00:00.000Z",
+      "name": "Rice",
+      "qty": 60,
+      "unit": "kg",
+      "updatedAt": "2026-04-15T14:00:00.000Z"
+    },
+    "item004": {
+      "category": "Cereals & Grains",
+      "createdAt": "2026-02-10T09:00:00.000Z",
+      "name": "Sorghum",
+      "qty": 16,
+      "unit": "kg",
+      "updatedAt": "2026-06-15T14:54:52.730Z"
+    },
+    "item006": {
+      "category": "Legumes",
+      "createdAt": "2026-01-05T08:00:00.000Z",
+      "name": "Beans (Rosecoco)",
+      "qty": 95,
+      "unit": "kg",
+      "updatedAt": "2026-04-19T13:00:00.000Z"
+    },
+    "item007": {
+      "category": "Legumes",
+      "createdAt": "2026-01-20T08:00:00.000Z",
+      "name": "Green Grams (Ndengu)",
+      "qty": 40,
+      "unit": "kg",
+      "updatedAt": "2026-04-17T10:45:00.000Z"
+    },
+    "item008": {
+      "category": "Legumes",
+      "createdAt": "2026-02-01T08:00:00.000Z",
+      "name": "Lentils",
+      "qty": 8,
+      "unit": "kg",
+      "updatedAt": "2026-04-21T09:00:00.000Z"
+    },
+    "item009": {
+      "category": "Legumes",
+      "createdAt": "2026-03-01T08:00:00.000Z",
+      "name": "Chickpeas",
+      "qty": 25,
+      "unit": "kg",
+      "updatedAt": "2026-04-16T12:00:00.000Z"
+    },
+    "item010": {
+      "category": "Cooking Oil",
+      "createdAt": "2026-01-05T08:00:00.000Z",
+      "name": "Cooking Oil (Sunflower)",
+      "qty": 55,
+      "unit": "litres",
+      "updatedAt": "2026-04-20T15:00:00.000Z"
+    },
+    "item011": {
+      "category": "Cooking Oil",
+      "createdAt": "2026-02-10T08:00:00.000Z",
+      "name": "Cooking Oil (Palm)",
+      "qty": 10,
+      "unit": "litres",
+      "updatedAt": "2026-04-23T08:30:00.000Z"
+    },
+    "item012": {
+      "category": "Vegetables",
+      "createdAt": "2026-01-15T08:00:00.000Z",
+      "name": "Canned Tomatoes",
+      "qty": 70,
+      "unit": "cans",
+      "updatedAt": "2026-04-18T11:00:00.000Z"
+    },
+    "item013": {
+      "category": "Vegetables",
+      "createdAt": "2026-02-05T08:00:00.000Z",
+      "name": "Tomato Paste",
+      "qty": 24,
+      "unit": "tins",
+      "updatedAt": "2026-04-14T10:00:00.000Z"
+    },
+    "item014": {
+      "category": "Vegetables",
+      "createdAt": "2026-03-10T08:00:00.000Z",
+      "name": "Dried Kale (Sukuma Wiki)",
+      "qty": 5,
+      "unit": "kg",
+      "updatedAt": "2026-04-22T09:00:00.000Z"
+    },
+    "item015": {
+      "category": "Dairy",
+      "createdAt": "2026-03-20T08:00:00.000Z",
+      "name": "UHT Milk",
+      "qty": 48,
+      "unit": "litres",
+      "updatedAt": "2026-04-24T07:00:00.000Z"
+    },
+    "item017": {
+      "category": "Other",
+      "createdAt": "2026-01-05T08:00:00.000Z",
+      "name": "Sugar",
+      "qty": 45,
+      "unit": "kg",
+      "updatedAt": "2026-04-21T14:00:00.000Z"
+    },
+    "item018": {
+      "category": "Other",
+      "createdAt": "2026-01-05T08:00:00.000Z",
+      "name": "Salt (Iodized)",
+      "qty": 20,
+      "unit": "kg",
+      "updatedAt": "2026-04-15T10:00:00.000Z"
+    },
+    "item019": {
+      "category": "Cereals & Grains",
+      "createdAt": "2026-03-01T08:00:00.000Z",
+      "name": "Fortified Porridge Mix (Uji)",
+      "qty": 35,
+      "unit": "kg",
+      "updatedAt": "2026-04-19T12:00:00.000Z"
+    },
+    "item020": {
+      "category": "Other",
+      "createdAt": "2026-03-15T08:00:00.000Z",
+      "name": "Sardines (Omena) — Dried",
+      "qty": 18,
+      "unit": "kg",
+      "updatedAt": "2026-04-17T09:30:00.000Z"
+    }
+  },
+  "requests": {
+    "-Or4bn9NPWaysEm4U7Ku": {
+      "createdAt": "2026-04-25T17:10:37.973Z",
+      "familySize": 1,
+      "food": "rice",
+      "location": "karen",
+      "name": "brandon Mbogo",
+      "phone": "0722334455",
+      "status": "Rejected",
+      "updatedAt": "2026-06-03T12:30:55.203Z"
+    },
+    "-OsSc2koci_CuJsItGsF": {
+      "createdAt": "2026-05-12T19:18:20.978Z",
+      "familySize": 1,
+      "food": "rice",
+      "location": "karen",
+      "name": "brandon Mbogo",
+      "phone": "0722334455",
+      "status": "Approved",
+      "updatedAt": "2026-06-03T12:30:57.763Z"
+    },
+    "-OsnDyO7OHO8vKmxEw_p": {
+      "createdAt": "2026-05-17T00:00:24.136Z",
+      "familySize": 1,
+      "food": "Beans",
+      "location": "Kibangare South",
+      "name": "Brenda Achieng",
+      "phone": "078899586",
+      "status": "Approved",
+      "updatedAt": "2026-05-17T00:01:02.698Z"
+    },
+    "-Ou9o_5Uf21loCcEPkov": {
+      "createdAt": "2026-06-03T00:11:39.807Z",
+      "familySize": 3,
+      "food": "Beans",
+      "location": "Kibangare South",
+      "name": "Hope Kimotho",
+      "phone": "+254 745 226870",
+      "status": "Pending",
+      "updatedAt": "2026-06-03T00:13:35.560Z"
+    },
+    "-OuABdfmI0ChNnkWtaId": {
+      "createdAt": "2026-06-03T01:56:50.035Z",
+      "familySize": 3,
+      "food": "Cooking oil",
+      "location": "Kibangare South",
+      "name": "Mary Jane",
+      "phone": "+254712345678",
+      "status": "Approved",
+      "updatedAt": "2026-06-03T01:57:37.953Z"
+    },
+    "-OuwFDAMIv01dJh51ipU": {
+      "createdAt": "2026-06-12T14:33:49.527Z",
+      "familySize": 6,
+      "food": "Beans",
+      "location": "Kibangare South",
+      "name": "John Mwendwa",
+      "phone": "+254 787 654321",
+      "status": "Approved",
+      "updatedAt": "2026-06-12T14:37:47.094Z"
+    },
+    "req001": {
+      "createdAt": "2026-01-12T09:30:00.000Z",
+      "familySize": 6,
+      "food": "Maize flour, cooking oil",
+      "location": "Kibangare Slum",
+      "name": "Grace Achieng",
+      "phone": "0712000010",
+      "status": "Completed",
+      "updatedAt": "2026-01-14T11:00:00.000Z"
+    },
+    "req002": {
+      "createdAt": "2026-01-18T10:00:00.000Z",
+      "familySize": 4,
+      "food": "Beans, rice",
+      "location": "Mathare North",
+      "name": "Peter Mwangi",
+      "phone": "0712000011",
+      "status": "Completed",
+      "updatedAt": "2026-01-20T13:00:00.000Z"
+    },
+    "req003": {
+      "createdAt": "2026-01-25T08:45:00.000Z",
+      "familySize": 8,
+      "food": "Maize flour, beans, cooking oil, sugar",
+      "location": "Korogocho",
+      "name": "Halima Mohamed",
+      "phone": "0722111333",
+      "status": "Completed",
+      "updatedAt": "2026-01-27T10:30:00.000Z"
+    },
+    "req004": {
+      "createdAt": "2026-02-05T11:00:00.000Z",
+      "familySize": 5,
+      "food": "Ugali flour, lentils, salt",
+      "location": "Mukuru kwa Njenga",
+      "name": "Samuel Kipchoge",
+      "phone": "0733445566",
+      "status": "Approved",
+      "updatedAt": "2026-02-06T09:00:00.000Z"
+    },
+    "req005": {
+      "createdAt": "2026-02-10T14:00:00.000Z",
+      "familySize": 3,
+      "food": "Rice, tomato paste, cooking oil",
+      "location": "Kibangare Slum",
+      "name": "Esther Nyambura",
+      "phone": "0700123456",
+      "status": "Completed",
+      "updatedAt": "2026-02-12T11:00:00.000Z"
+    },
+    "req006": {
+      "createdAt": "2026-02-18T09:15:00.000Z",
+      "familySize": 7,
+      "food": "Maize flour, beans, omena",
+      "location": "Mathare North",
+      "name": "Wilson Otieno",
+      "phone": "0711998877",
+      "status": "Approved",
+      "updatedAt": "2026-02-19T10:00:00.000Z"
+    },
+    "req007": {
+      "createdAt": "2026-03-02T08:30:00.000Z",
+      "familySize": 10,
+      "food": "Maize flour, rice, cooking oil, sugar, beans",
+      "location": "Eastleigh Section II",
+      "name": "Amina Farah",
+      "phone": "0722876543",
+      "status": "Completed",
+      "updatedAt": "2026-03-04T12:00:00.000Z"
+    },
+    "req008": {
+      "createdAt": "2026-03-08T10:30:00.000Z",
+      "familySize": 4,
+      "food": "Beans, ugali flour, tomatoes",
+      "location": "Kibera",
+      "name": "Caroline Njeri",
+      "phone": "0755001122",
+      "status": "Completed",
+      "updatedAt": "2026-03-09T14:00:00.000Z"
+    },
+    "req009": {
+      "createdAt": "2026-03-15T13:00:00.000Z",
+      "familySize": 6,
+      "food": "Rice, green grams, cooking oil",
+      "location": "Mukuru kwa Reuben",
+      "name": "George Wekesa",
+      "phone": "0733210987",
+      "status": "Approved",
+      "updatedAt": "2026-03-16T09:30:00.000Z"
+    },
+    "req010": {
+      "createdAt": "2026-04-01T09:00:00.000Z",
+      "familySize": 5,
+      "food": "Maize flour, beans, salt, sugar",
+      "location": "Kangemi",
+      "name": "Tabitha Kamande",
+      "phone": "0799445566",
+      "status": "Pending",
+      "updatedAt": "2026-04-01T09:00:00.000Z"
+    },
+    "req011": {
+      "createdAt": "2026-04-08T11:30:00.000Z",
+      "familySize": 3,
+      "food": "Porridge mix, milk, sugar",
+      "location": "Kawangware",
+      "name": "Daniel Cheruiyot",
+      "phone": "0712334455",
+      "status": "Pending",
+      "updatedAt": "2026-04-08T11:30:00.000Z"
+    },
+    "req012": {
+      "createdAt": "2026-04-12T08:00:00.000Z",
+      "familySize": 9,
+      "food": "Maize flour, rice, cooking oil, beans, tomatoes",
+      "location": "Eastleigh North",
+      "name": "Zeinab Warsame",
+      "phone": "0700556677",
+      "status": "Pending",
+      "updatedAt": "2026-04-12T08:00:00.000Z"
+    },
+    "req013": {
+      "createdAt": "2026-04-16T10:00:00.000Z",
+      "familySize": 6,
+      "food": "Ugali flour, omena, cooking oil",
+      "location": "Korogocho",
+      "name": "Rose Adhiambo",
+      "phone": "0722009988",
+      "status": "Pending",
+      "updatedAt": "2026-04-16T10:00:00.000Z"
+    },
+    "req014": {
+      "createdAt": "2026-03-20T09:00:00.000Z",
+      "familySize": 7,
+      "food": "Beans, rice, salt, tomato paste",
+      "location": "Mathare 4A",
+      "name": "Ibrahim Noor",
+      "phone": "0711667788",
+      "status": "Rejected",
+      "updatedAt": "2026-03-21T10:00:00.000Z"
+    },
+    "req015": {
+      "createdAt": "2026-04-20T14:30:00.000Z",
+      "familySize": 2,
+      "food": "Maize flour, cooking oil",
+      "location": "Kibangare Slum",
+      "name": "Lucy Wangari",
+      "phone": "0755334455",
+      "status": "Approved",
+      "updatedAt": "2026-04-21T09:00:00.000Z"
+    }
+  }
+}
